@@ -183,7 +183,7 @@ const SimulatorForm = ({ onSubmit, isLoading }: SimulatorFormProps) => {
                 value={simulations}
                 onChange={(e) => setSimulations(Number(e.target.value))}
                 min={1000}
-                max={100000}
+                max={5000}
                 step={1000}
               />
             </div>

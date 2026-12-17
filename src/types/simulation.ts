@@ -18,8 +18,11 @@ export interface SimulationConfig {
 
 export interface SimulationResult {
   rsc: number;
+  success_probability: number;
   final_values: number[];
   survival_curve: number[];
+  rsc_label: string;
+  interpretation: string;
 }
 
 export interface ScenarioComparison {
