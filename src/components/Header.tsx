@@ -14,7 +14,7 @@ const Header = () => {
           </div>
         </div>
         <span className="text-xs px-3 py-1 rounded-full bg-accent text-accent-foreground font-medium">
-          Hackathon Project
+          Financial Resilience Modeling
         </span>
       </div>
     </header>
