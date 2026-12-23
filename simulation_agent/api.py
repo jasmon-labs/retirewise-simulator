@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, model_validator
 
@@ -77,10 +77,20 @@ def run_simulation(data: SimulationInput):
     return simulate(data)
 
 
+def validate_behavioral_penalty(data: BehavioralEventInput):
+    if data.penalty_amount > data.initial_corpus:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "code": "penalty_exceeds_initial_corpus",
+                "message": "penalty_amount cannot exceed initial_corpus",
+            },
+        )
+
+
 @app.post("/behavioral-event")
 def behavioral_event(data: BehavioralEventInput):
-    if data.penalty_amount > data.initial_corpus:
-        raise ValueError("penalty_amount cannot exceed initial_corpus")
+    validate_behavioral_penalty(data)
     adjusted = simulate(
         data,
         initial_corpus=data.initial_corpus - data.penalty_amount,
@@ -97,8 +107,7 @@ def behavioral_event(data: BehavioralEventInput):
 
 @app.post("/behavioral-impact")
 def behavioral_impact(data: BehavioralEventInput):
-    if data.penalty_amount > data.initial_corpus:
-        raise ValueError("penalty_amount cannot exceed initial_corpus")
+    validate_behavioral_penalty(data)
     before = simulate(data)
     after = simulate(
         data,
