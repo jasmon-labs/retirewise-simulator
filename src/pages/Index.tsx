@@ -24,11 +24,15 @@ const Index = () => {
   const [scenarios, setScenarios] = useState<ScenarioResult[]>([]);
 
   const handleSubmit = async (config: SimulationConfig) => {
-    setLastConfig(config);
+    // Clear previous output so a failed request cannot leave stale results
+    // beside the newly submitted inputs.
+    setResult(null);
+    setLastConfig(null);
     setScenarios([]);
-    
+
     try {
       const data = await simulation.mutateAsync(config);
+      setLastConfig(config);
       setResult(data);
       toast({
         title: 'Simulation Complete',
@@ -37,7 +41,7 @@ const Index = () => {
     } catch (error) {
       toast({
         title: 'Simulation Failed',
-        description: 'Could not connect to the backend. Make sure the API is running.',
+        description: error instanceof Error ? error.message : 'The simulation could not be completed.',
         variant: 'destructive',
       });
     }
@@ -46,7 +50,7 @@ const Index = () => {
   const handleScenario = async (scenarioId: string) => {
     if (!lastConfig || !result) return;
 
-    let modifiedConfig = { ...lastConfig };
+    const modifiedConfig = { ...lastConfig };
     let label = '';
     let description = '';
 
@@ -58,6 +62,14 @@ const Index = () => {
         break;
       case 'retire_early':
         modifiedConfig.retirement_age -= 5;
+        if (modifiedConfig.retirement_age <= modifiedConfig.current_age) {
+          toast({
+            title: 'Scenario unavailable',
+            description: 'Retiring five years earlier would put retirement at or before your current age.',
+            variant: 'destructive',
+          });
+          return;
+        }
         label = 'Retire 5 years earlier';
         description = `Retirement at age ${modifiedConfig.retirement_age}`;
         break;
@@ -67,9 +79,9 @@ const Index = () => {
         description = 'Initial corpus reduced by 20%';
         break;
       case 'spend_less':
-        modifiedConfig.annual_spending -= 120000;
+        modifiedConfig.annual_spending = Math.max(0, modifiedConfig.annual_spending - 120000);
         label = 'Spend ₹10K less/month';
-        description = 'Reduced monthly spending by ₹10,000';
+        description = 'Reduced monthly spending by ₹10,000, floored at zero';
         break;
       default:
         return;
@@ -87,7 +99,7 @@ const Index = () => {
     } catch (error) {
       toast({
         title: 'Scenario Failed',
-        description: 'Could not run the scenario simulation.',
+        description: error instanceof Error ? error.message : 'Could not run the scenario simulation.',
         variant: 'destructive',
       });
     }
@@ -97,15 +109,13 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Header />
       <HeroSection />
-      
+
       <main className="container mx-auto px-4 pb-16">
         <div className="grid lg:grid-cols-2 gap-8">
-          {/* Left Column - Form */}
           <div className="space-y-6">
             <SimulatorForm onSubmit={handleSubmit} isLoading={simulation.isPending} />
           </div>
-          
-          {/* Right Column - Results */}
+
           <div className="space-y-6">
             <RSCDisplay rsc={result?.rsc ?? null} isLoading={simulation.isPending} />
             <SurvivalChart
@@ -115,8 +125,7 @@ const Index = () => {
             />
           </div>
         </div>
-        
-        {/* Scenario Panel - Full Width */}
+
         <div className="mt-8">
           <ScenarioPanel
             baseRSC={result?.rsc ?? null}
