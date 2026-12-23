@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from simulation_agent.engine import run_dmc_simulation
 
-app = FastAPI(title="DMC-Sim: Dynamic Retirement Resilience Simulator")
+app = FastAPI(title="RetireWise: Retirement Resilience Simulator")
 
 app.add_middleware(
     CORSMiddleware,
