@@ -118,7 +118,7 @@ For a deployed frontend, set `VITE_API_URL` to the public HTTPS base URL of the 
 
 ## API reference
 
-Interactive request schemas are available at `/docs` when the API is running.
+Interactive request schemas are available at `/docs` when the API is running. See [API contract documentation](docs/API_CONTRACT.md) for the checked-in endpoint/request/response inventory and the clearly separated, proposed V2 direction.
 
 | Method | Route | Purpose |
 |---|---|---|
