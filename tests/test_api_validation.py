@@ -1,12 +1,13 @@
 """Contract tests for the current API request model.
 
-These tests intentionally cover only existing request validation. They do not
-claim that the current accumulation-only simulation is mathematically valid.
+These tests intentionally cover request validation and error mapping. They do
+not claim that the current accumulation-only simulation is mathematically valid.
 """
 import pytest
+from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from simulation_agent.api import SimulationInput
+from simulation_agent.api import SimulationInput, app
 
 
 def valid_payload() -> dict:
@@ -61,3 +62,15 @@ def test_retirement_age_must_exceed_current_age():
 
     with pytest.raises(ValidationError, match="retirement_age must be greater than current_age"):
         SimulationInput(**payload)
+
+
+@pytest.mark.parametrize("endpoint", ["/behavioral-event", "/behavioral-impact"])
+def test_penalty_above_initial_corpus_returns_structured_422(endpoint):
+    payload = {**valid_payload(), "penalty_amount": 5_000_001}
+    response = TestClient(app).post(endpoint, json=payload)
+
+    assert response.status_code == 422
+    assert response.json()["detail"] == {
+        "code": "penalty_exceeds_initial_corpus",
+        "message": "penalty_amount cannot exceed initial_corpus",
+    }
