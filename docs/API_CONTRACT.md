@@ -74,7 +74,7 @@ Both routes accept the base request fields plus `penalty_amount` (number >= 0).
 
 Current implementation subtracts `penalty_amount` from the initial corpus **and adds the same amount to annual contribution**. This is not a neutral one-time penalty: it changes both the initial balance and recurring contribution. The behavior is economically questionable and is documented here only to describe the current code. These routes are experimental and should not be relied on as a valid financial model.
 
-The code checks whether the penalty exceeds the initial corpus by raising a plain `ValueError`. That is not converted into a deliberate client error response in the current handler and may surface as HTTP 500. This needs correction before the routes can be treated as stable API.
+The code checks whether the penalty exceeds the initial corpus and now returns HTTP 422 with a structured `detail` object containing code `penalty_exceeds_initial_corpus` and a human-readable message. This validation response is covered by API tests. The underlying economic behavior of the adjustment remains questionable and is not endorsed.
 
 `/behavioral-impact` returns:
 
@@ -105,9 +105,9 @@ Consequently, the current engine is an **accumulation-period prototype**, not a 
 
 ## 3. Frontend contract observations
 
-The frontend's `SimulationConfig` TypeScript interface includes `end_age`, plus optional `delta_contribution` and `life_event_shock` fields. The current API model does not declare the latter two fields as inputs. Depending on Pydantic configuration, undeclared fields may be ignored rather than acted upon; they must not be treated as supported API features.
+The frontend's `SimulationConfig` TypeScript interface now lists the fields used by the form and accepted by the API. `end_age` remains in the request type for compatibility with the form, but the engine still ignores it.
 
-The frontend's `SimulationResult` interface currently declares only six fields and omits `successful_simulations` and `total_simulations`, which the API returns. The frontend does not currently use those omitted fields.
+The frontend's `SimulationResult` TypeScript interface now includes `successful_simulations` and `total_simulations`, matching the API response.
 
 The UI risk presets are 5%/8%, 7%/12%, and 10%/18%. They are hard-coded interface presets, not evidence-based forecasts or recommendations.
 
