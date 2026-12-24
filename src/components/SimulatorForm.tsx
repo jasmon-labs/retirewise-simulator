@@ -32,7 +32,27 @@ const SimulatorForm = ({ onSubmit, isLoading }: SimulatorFormProps) => {
   const [customVolatility, setCustomVolatility] = useState(12);
   const [simulations, setSimulations] = useState(10000);
 
+  const validationMessage = (() => {
+    if (!Number.isInteger(currentAge) || currentAge < 18 || currentAge > 70) {
+      return 'Current age must be a whole number between 18 and 70.';
+    }
+    if (!Number.isInteger(retirementAge) || retirementAge <= currentAge || retirementAge > 80) {
+      return 'Retirement age must be a whole number after your current age and no greater than 80.';
+    }
+    if (showAdvanced && (!Number.isFinite(customMean) || customMean < 1 || customMean > 20)) {
+      return 'Expected return must be between 1% and 20%.';
+    }
+    if (showAdvanced && (!Number.isFinite(customVolatility) || customVolatility < 1 || customVolatility > 30)) {
+      return 'Volatility must be between 1% and 30%.';
+    }
+    if (!Number.isInteger(simulations) || simulations < 1000 || simulations > 100000) {
+      return 'Simulation count must be a whole number between 1,000 and 100,000.';
+    }
+    return null;
+  })();
+
   const handleSubmit = () => {
+    if (validationMessage) return;
     const profile = RISK_PROFILES[riskProfile];
     const config: SimulationConfig = {
       initial_corpus: initialCorpus,
@@ -183,7 +203,7 @@ const SimulatorForm = ({ onSubmit, isLoading }: SimulatorFormProps) => {
                 value={simulations}
                 onChange={(e) => setSimulations(Number(e.target.value))}
                 min={1000}
-                max={5000}
+                max={100000}
                 step={1000}
               />
             </div>
@@ -191,7 +211,10 @@ const SimulatorForm = ({ onSubmit, isLoading }: SimulatorFormProps) => {
         </Collapsible>
 
         {/* Submit Button */}
-        <Button onClick={handleSubmit} disabled={isLoading} className="w-full" size="lg">
+        {validationMessage && (
+          <p className="text-sm text-destructive" role="alert">{validationMessage}</p>
+        )}
+        <Button onClick={handleSubmit} disabled={isLoading || Boolean(validationMessage)} className="w-full" size="lg">
           {isLoading ? (
             <span className="flex items-center gap-2">
               <span className="animate-spin">⏳</span> Running Simulation...
