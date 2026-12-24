@@ -1,5 +1,5 @@
-# DMC-Sim
-### Dynamic Retirement Resilience Simulator
+# RetireWise 2.0
+### Monte Carlo retirement-plan resilience simulator
 
 <p align="center">
   <strong>Explore retirement-plan resilience through probabilistic simulations, not a single-point prediction.</strong>
@@ -14,7 +14,7 @@
   <img alt="Status" src="https://img.shields.io/badge/Status-Active%20Development-orange">
 </p>
 
-DMC-Sim is a personal engineering project exploring how retirement plans behave under uncertain market returns, changing savings habits, and spending assumptions. It combines a React-based interactive experience with a Python simulation API and a Monte Carlo engine.
+RetireWise 2.0 is a personal engineering project exploring how retirement plans behave under uncertain market returns, changing savings habits, and spending assumptions. It combines a React-based interactive experience with a Python simulation API and a Monte Carlo engine.
 
 The central idea is simple: **a retirement plan should be explored across many possible paths, not judged by one optimistic forecast.**
 
@@ -118,7 +118,7 @@ For a deployed frontend, set `VITE_API_URL` to the public HTTPS base URL of the 
 
 ## API reference
 
-Interactive request schemas are available at `/docs` when the API is running.
+Interactive request schemas are available at `/docs` when the API is running. See [API contract documentation](docs/API_CONTRACT.md) for the checked-in endpoint/request/response inventory and the clearly separated, proposed V2 direction.
 
 | Method | Route | Purpose |
 |---|---|---|
@@ -169,11 +169,11 @@ See [Model assumptions](docs/MODEL_ASSUMPTIONS.md) and [Architecture](docs/ARCHI
 
 ## Project ownership
 
-DMC-Sim began in a hackathon setting and is being continued and maintained as an independent project by **Jasmon**. The ongoing work focuses on the simulation engine, API/frontend integration, and making the modeling assumptions explicit.
+RetireWise 2.0 began in a hackathon setting and is being continued and maintained as an independent project by **Jasmon**. The project is under active redevelopment. The current committed engine is an accumulation-only prototype; a full retirement-withdrawal model is planned but is not yet implemented.
 
 - **Maintainer:** [@jasmon-labs](https://github.com/jasmon-labs)
 - **Repository:** [jasmon-labs/retirewise-simulator](https://github.com/jasmon-labs/retirewise-simulator)
 
 ## Disclaimer
 
-DMC-Sim is an educational engineering project. It does not provide investment, tax, or retirement advice. Simulated outcomes are dependent on simplified assumptions and are not guarantees of future performance.
+RetireWise 2.0 is an educational engineering project. It does not provide investment, tax, or retirement advice. Simulated outcomes are dependent on simplified assumptions and are not guarantees of future performance.

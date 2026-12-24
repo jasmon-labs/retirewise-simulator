@@ -8,17 +8,17 @@ interface RSCDisplayProps {
 }
 
 const getRSCStatus = (rsc: number) => {
-  if (rsc < 0.5) return { label: 'At Risk', color: 'text-destructive', bg: 'bg-destructive/10', icon: AlertTriangle };
-  if (rsc < 0.7) return { label: 'Needs Attention', color: 'text-warning', bg: 'bg-warning/10', icon: AlertTriangle };
-  if (rsc < 0.85) return { label: 'Good', color: 'text-success', bg: 'bg-success/10', icon: CheckCircle2 };
-  return { label: 'Excellent', color: 'text-success', bg: 'bg-success/10', icon: TrendingUp };
+  if (rsc < 0.5) return { label: 'Below 50% positive', color: 'text-destructive', bg: 'bg-destructive/10', icon: AlertTriangle };
+  if (rsc < 0.65) return { label: '50–64% positive', color: 'text-warning', bg: 'bg-warning/10', icon: AlertTriangle };
+  if (rsc < 0.8) return { label: '65–79% positive', color: 'text-success', bg: 'bg-success/10', icon: CheckCircle2 };
+  return { label: '80%+ positive', color: 'text-success', bg: 'bg-success/10', icon: TrendingUp };
 };
 
 const getInsight = (rsc: number) => {
-  if (rsc < 0.5) return "Your plan needs significant adjustments. Consider increasing contributions or reducing spending.";
-  if (rsc < 0.7) return "Your plan could use some improvement. Small changes can make a big difference.";
-  if (rsc < 0.85) return "Your plan can weather most market conditions. You're on a good track.";
-  return "Excellent! Your retirement plan is highly resilient to market volatility.";
+  if (rsc < 0.5) return "Most modeled paths deplete the corpus before the target age.";
+  if (rsc < 0.65) return "A substantial share of modeled paths deplete the corpus before the target age.";
+  if (rsc < 0.8) return "Most modeled paths retain a positive corpus under these assumptions; outcomes still vary across simulated return paths.";
+  return "Most modeled paths retain a positive corpus through the target age.";
 };
 
 const RSCDisplay = ({ rsc, isLoading }: RSCDisplayProps) => {
@@ -43,9 +43,9 @@ const RSCDisplay = ({ rsc, isLoading }: RSCDisplayProps) => {
           <div className="p-4 rounded-full bg-muted/50 w-fit mx-auto mb-4">
             <Shield className="h-12 w-12 text-muted-foreground" />
           </div>
-          <h3 className="text-lg font-semibold text-foreground mb-2">Your Retirement Safety Score</h3>
+          <h3 className="text-lg font-semibold text-foreground mb-2">Positive-Corpus Rate</h3>
           <p className="text-muted-foreground text-sm">
-            Adjust your parameters and run the simulation to see your score
+            Adjust assumptions and run the accumulation prototype to see the share of paths with a positive corpus at retirement age
           </p>
         </CardContent>
       </Card>
@@ -69,7 +69,7 @@ const RSCDisplay = ({ rsc, isLoading }: RSCDisplayProps) => {
             <div className={`text-7xl font-bold ${status.color} tabular-nums`}>
               {percentage}%
             </div>
-            <div className="text-sm text-muted-foreground mt-1">Retirement Safety Score</div>
+            <div className="text-sm text-muted-foreground mt-1">Positive-Corpus Rate at Target Age</div>
           </div>
         </div>
       </div>

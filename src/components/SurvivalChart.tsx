@@ -16,7 +16,7 @@ const SurvivalChart = ({ survivalCurve, currentAge, retirementAge }: SurvivalCha
           <div className="p-4 rounded-full bg-muted/50 w-fit mx-auto mb-4">
             <TrendingDown className="h-12 w-12 text-muted-foreground" />
           </div>
-          <h3 className="text-lg font-semibold text-foreground mb-2">Survival Probability Curve</h3>
+          <h3 className="text-lg font-semibold text-foreground mb-2">Positive-Corpus Curve</h3>
           <p className="text-muted-foreground text-sm">
             Run the simulation to see your survival probability over time
           </p>
@@ -35,10 +35,10 @@ const SurvivalChart = ({ survivalCurve, currentAge, retirementAge }: SurvivalCha
       <CardHeader className="pb-2">
         <CardTitle className="text-lg flex items-center gap-2">
           <TrendingDown className="h-5 w-5 text-primary" />
-          Survival Probability
+          Positive-Corpus Share
         </CardTitle>
         <CardDescription>
-          Probability that your corpus survives each year
+          Share of modeled paths with a positive corpus during accumulation
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -72,7 +72,7 @@ const SurvivalChart = ({ survivalCurve, currentAge, retirementAge }: SurvivalCha
                   borderRadius: '8px',
                 }}
                 labelFormatter={(age) => `Age ${age}`}
-                formatter={(value: number) => [`${value}%`, 'Survival Probability']}
+                formatter={(value: number) => [`${value}%`, 'Positive-Corpus Share']}
               />
               <ReferenceLine 
                 x={retirementAge} 

@@ -9,12 +9,12 @@ const Header = () => {
             <Shield className="h-6 w-6 text-primary" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-foreground">DMC-Sim</h1>
-            <p className="text-xs text-muted-foreground">Dynamic Retirement Resilience Simulator</p>
+            <h1 className="text-xl font-bold text-foreground">RetireWise</h1>
+            <p className="text-xs text-muted-foreground">Monte Carlo Accumulation Prototype</p>
           </div>
         </div>
         <span className="text-xs px-3 py-1 rounded-full bg-accent text-accent-foreground font-medium">
-          Financial Resilience Modeling
+          Accumulation Scenario Modeling
         </span>
       </div>
     </header>

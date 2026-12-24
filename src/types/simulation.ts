@@ -8,12 +8,6 @@ export interface SimulationConfig {
   volatility: number;
   simulations: number;
   end_age: number;
-  delta_contribution?: number;
-  life_event_shock?: {
-    age: number;
-    amount: number;
-    duration: number;
-  };
 }
 
 export interface SimulationResult {
@@ -23,6 +17,8 @@ export interface SimulationResult {
   survival_curve: number[];
   rsc_label: string;
   interpretation: string;
+  successful_simulations: number;
+  total_simulations: number;
 }
 
 export interface ScenarioComparison {

@@ -1,6 +1,6 @@
 # Architecture
 
-DMC-Sim is split into a browser-based interface and a Python API.
+RetireWise 2.0 is split into a browser-based interface and a Python API.
 
 ## Request lifecycle
 
