@@ -49,7 +49,7 @@ const ScenarioPanel = ({ baseRSC, onScenario, isLoading, scenarios }: ScenarioPa
           What-If Scenarios
         </CardTitle>
         <CardDescription>
-          Explore how changes affect your retirement safety
+          Explore how changes affect the current accumulation-period result
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
