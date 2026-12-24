@@ -90,7 +90,7 @@ The code checks whether the penalty exceeds the initial corpus and now returns H
 - Invalid request fields and age-order validation are handled by FastAPI/Pydantic and normally return HTTP 422 with a `detail` payload.
 - The frontend client extracts `detail` or `message` from non-2xx responses, but the UI currently replaces some errors with generic toast text.
 - A network failure is converted by the frontend client into a message containing the configured API base URL.
-- The behavioral penalty-over-corpus check currently raises an unhandled `ValueError`; do not assume it returns 422.
+- The behavioral penalty-over-corpus check returns HTTP 422 with a structured error payload (`penalty_exceeds_initial_corpus`). Regression tests cover both behavioral routes.
 
 ### 2.4 Current model behavior relevant to API consumers
 
