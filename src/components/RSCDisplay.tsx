@@ -8,17 +8,17 @@ interface RSCDisplayProps {
 }
 
 const getRSCStatus = (rsc: number) => {
-  if (rsc < 0.5) return { label: 'At Risk', color: 'text-destructive', bg: 'bg-destructive/10', icon: AlertTriangle };
-  if (rsc < 0.7) return { label: 'Needs Attention', color: 'text-warning', bg: 'bg-warning/10', icon: AlertTriangle };
-  if (rsc < 0.85) return { label: 'Good', color: 'text-success', bg: 'bg-success/10', icon: CheckCircle2 };
-  return { label: 'Excellent', color: 'text-success', bg: 'bg-success/10', icon: TrendingUp };
+  if (rsc < 0.5) return { label: 'High Risk', color: 'text-destructive', bg: 'bg-destructive/10', icon: AlertTriangle };
+  if (rsc < 0.65) return { label: 'Vulnerable', color: 'text-warning', bg: 'bg-warning/10', icon: AlertTriangle };
+  if (rsc < 0.8) return { label: 'Moderately Resilient', color: 'text-success', bg: 'bg-success/10', icon: CheckCircle2 };
+  return { label: 'Very Resilient', color: 'text-success', bg: 'bg-success/10', icon: TrendingUp };
 };
 
 const getInsight = (rsc: number) => {
-  if (rsc < 0.5) return "Your plan needs significant adjustments. Consider increasing contributions or reducing spending.";
-  if (rsc < 0.7) return "Your plan could use some improvement. Small changes can make a big difference.";
-  if (rsc < 0.85) return "Your plan can weather most market conditions. You're on a good track.";
-  return "Excellent! Your retirement plan is highly resilient to market volatility.";
+  if (rsc < 0.5) return "Most modeled paths deplete the corpus before the target age.";
+  if (rsc < 0.65) return "A substantial share of modeled paths deplete the corpus before the target age.";
+  if (rsc < 0.8) return "Most modeled paths retain a positive corpus, but the plan remains exposed to adverse sequences.";
+  return "Most modeled paths retain a positive corpus through the target age.";
 };
 
 const RSCDisplay = ({ rsc, isLoading }: RSCDisplayProps) => {
