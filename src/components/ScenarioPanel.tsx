@@ -21,7 +21,7 @@ const ScenarioPanel = ({ baseRSC, onScenario, isLoading, scenarios }: ScenarioPa
   const scenarioButtons = [
     { id: 'save_more', label: 'Save ₹10K more/month', icon: TrendingUp },
     { id: 'retire_early', label: 'Retire 5 years earlier', icon: Zap },
-    { id: 'market_crash', label: 'Market crash (-20%)', icon: TrendingDown },
+    { id: 'market_crash', label: 'Starting corpus shock (-20%)', icon: TrendingDown },
     { id: 'spend_less', label: 'Spend ₹10K less/month', icon: Minus },
   ];
 
