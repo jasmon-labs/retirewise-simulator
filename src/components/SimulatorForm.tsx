@@ -75,7 +75,7 @@ const SimulatorForm = ({ onSubmit, isLoading }: SimulatorFormProps) => {
           <Settings2 className="h-5 w-5 text-primary" />
           Your Retirement Plan
         </CardTitle>
-        <CardDescription>Adjust the parameters to simulate your retirement</CardDescription>
+        <CardDescription>Adjust assumptions for the current accumulation-only prototype</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Current Savings */}
@@ -113,7 +113,7 @@ const SimulatorForm = ({ onSubmit, isLoading }: SimulatorFormProps) => {
         {/* Monthly Spending */}
         <div className="space-y-3">
           <div className="flex justify-between">
-            <Label>Monthly Spending (Retirement)</Label>
+            <Label>Annual Spending (prototype applies during accumulation)</Label>
             <span className="text-sm font-semibold text-primary">{formatCurrency(monthlySpending)}</span>
           </div>
           <Slider
