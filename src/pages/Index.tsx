@@ -75,8 +75,8 @@ const Index = () => {
         break;
       case 'market_crash':
         modifiedConfig.initial_corpus *= 0.8;
-        label = 'Market crash';
-        description = 'Initial corpus reduced by 20%';
+        label = 'Starting corpus shock';
+        description = 'Starting corpus reduced by 20% before the modeled accumulation period';
         break;
       case 'spend_less':
         modifiedConfig.annual_spending = Math.max(0, modifiedConfig.annual_spending - 120000);
