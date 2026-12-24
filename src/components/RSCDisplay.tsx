@@ -17,7 +17,7 @@ const getRSCStatus = (rsc: number) => {
 const getInsight = (rsc: number) => {
   if (rsc < 0.5) return "Most modeled paths deplete the corpus before the target age.";
   if (rsc < 0.65) return "A substantial share of modeled paths deplete the corpus before the target age.";
-  if (rsc < 0.8) return "Most modeled paths retain a positive corpus, but the plan remains exposed to adverse sequences.";
+  if (rsc < 0.8) return "Most modeled paths retain a positive corpus under these assumptions; outcomes still vary across simulated return paths.";
   return "Most modeled paths retain a positive corpus through the target age.";
 };
 
