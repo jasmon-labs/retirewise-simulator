@@ -73,7 +73,7 @@ const SimulatorForm = ({ onSubmit, isLoading }: SimulatorFormProps) => {
       <CardHeader className="pb-4">
         <CardTitle className="text-lg flex items-center gap-2">
           <Settings2 className="h-5 w-5 text-primary" />
-          Your Retirement Plan
+          Accumulation Scenario Inputs
         </CardTitle>
         <CardDescription>Adjust assumptions for the current accumulation-only prototype</CardDescription>
       </CardHeader>
@@ -113,7 +113,7 @@ const SimulatorForm = ({ onSubmit, isLoading }: SimulatorFormProps) => {
         {/* Monthly Spending */}
         <div className="space-y-3">
           <div className="flex justify-between">
-            <Label>Annual Spending (prototype applies during accumulation)</Label>
+            <Label>Monthly Spending (annualized; deducted during accumulation)</Label>
             <span className="text-sm font-semibold text-primary">{formatCurrency(monthlySpending)}</span>
           </div>
           <Slider
@@ -152,15 +152,15 @@ const SimulatorForm = ({ onSubmit, isLoading }: SimulatorFormProps) => {
 
         {/* Risk Profile */}
         <div className="space-y-2">
-          <Label>Risk Tolerance</Label>
+          <Label>Illustrative Return Profile</Label>
           <Select value={riskProfile} onValueChange={(v: RiskProfile) => setRiskProfile(v)}>
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="conservative">Conservative (5% return, 8% vol)</SelectItem>
-              <SelectItem value="moderate">Moderate (7% return, 12% vol)</SelectItem>
-              <SelectItem value="aggressive">Aggressive (10% return, 18% vol)</SelectItem>
+              <SelectItem value="conservative">Lower-return profile (5%, 8% volatility)</SelectItem>
+              <SelectItem value="moderate">Middle profile (7%, 12% volatility)</SelectItem>
+              <SelectItem value="aggressive">Higher-return profile (10%, 18% volatility)</SelectItem>
             </SelectContent>
           </Select>
         </div>
